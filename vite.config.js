@@ -30,8 +30,8 @@ function storeHtml() {
         STORE_IMAGE: site.seo.image,
         STORE_LOGO: site.logo,
         STORE_FONTS: site.fonts.href,
-        STORE_BG_LIGHT: site.theme.light?.bg ?? '#f8f7f4',
-        STORE_BG_DARK: site.theme.dark?.bg ?? '#161514',
+        STORE_BG_LIGHT: site.theme.light?.bg ?? '#fdf8f9',
+        STORE_BG_DARK: site.theme.dark?.bg ?? '#1d1412',
       };
       return html
         .replace(/%(STORE_[A-Z_]+)%/g, (match, key) => (key in values ? escape(values[key]) : match))

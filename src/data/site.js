@@ -41,8 +41,20 @@ export const site = {
   // src/index.css (--bg, --ink, --tint...) pode ser sobrescrito aqui,
   // sem o "--". Deixe {} para usar o padrão do CSS.
   theme: {
-    light: {},
-    dark: {},
+    light: {
+      accent: '#c2386c',
+      'accent-hover': '#a82c5b',
+      'accent-ink': '#ffffff',
+      'accent-soft': '#fbe1ea',
+      'accent-soft-ink': '#8f2350',
+    },
+    dark: {
+      accent: '#ff7aa8',
+      'accent-hover': '#ff94ba',
+      'accent-ink': '#2a0d18',
+      'accent-soft': '#3d2129',
+      'accent-soft-ink': '#ffc2d6',
+    },
   },
 
   // --- Fontes (Google Fonts) ------------------------------------------

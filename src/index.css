@@ -1,21 +1,21 @@
 ﻿/* =========================================================
    Tokens (cores, fontes e acento podem ser sobrescritos em src/data/site.js)
-   Padrão: neutro quente com um único acento.
+   Padrão: rosa como único acento, chocolate como texto.
    ========================================================= */
 :root {
-  --bg: #f8f7f4;
+  --bg: #fdf8f9;
   --surface: #ffffff;
-  --tint: #f0eee9;
-  --ink: #1f1d1a;
-  --muted: #6b665e;
-  --line: #e4e0d8;
-  --accent: #2f6b5a;
-  --accent-hover: #245446;
+  --tint: #fbeef2;
+  --ink: #3a221c;
+  --muted: #76605a;
+  --line: #f0dde3;
+  --accent: #c2386c;
+  --accent-hover: #a82c5b;
   --accent-ink: #ffffff;
-  --accent-soft: #dcebe5;
-  --accent-soft-ink: #1f4a3e;
-  --shadow: 0 1px 2px rgb(40 36 30 / 0.06), 0 12px 32px -12px rgb(40 36 30 / 0.18);
-  --shadow-lg: 0 2px 4px rgb(40 36 30 / 0.06), 0 28px 60px -20px rgb(40 36 30 / 0.32);
+  --accent-soft: #fbe1ea;
+  --accent-soft-ink: #8f2350;
+  --shadow: 0 1px 2px rgb(120 40 70 / 0.06), 0 12px 32px -12px rgb(120 40 70 / 0.18);
+  --shadow-lg: 0 2px 4px rgb(120 40 70 / 0.06), 0 28px 60px -20px rgb(120 40 70 / 0.32);
 
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-body: 'Figtree', system-ui, sans-serif;
@@ -30,17 +30,17 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #161514;
-    --surface: #211f1d;
-    --tint: #1c1b19;
-    --ink: #f2f0ec;
-    --muted: #aaa49a;
-    --line: #34312d;
-    --accent: #7cc7ae;
-    --accent-hover: #97d6c0;
-    --accent-ink: #0e2a22;
-    --accent-soft: #1f322b;
-    --accent-soft-ink: #b8e6d6;
+    --bg: #1d1412;
+    --surface: #281c19;
+    --tint: #24181a;
+    --ink: #f7ebe8;
+    --muted: #c4aaa4;
+    --line: #3b2a27;
+    --accent: #ff7aa8;
+    --accent-hover: #ff94ba;
+    --accent-ink: #2a0d18;
+    --accent-soft: #3d2129;
+    --accent-soft-ink: #ffc2d6;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -12px rgb(0 0 0 / 0.5);
     --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.3), 0 28px 60px -20px rgb(0 0 0 / 0.65);
     color-scheme: dark;
@@ -358,6 +358,16 @@ main {
   }
 }
 
+@media (max-width: 560px) {
+  .hero__ctas {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hero__ctas .btn {
+    width: 100%;
+  }
+}
+
 /* =========================================================
    Marquee
    ========================================================= */
@@ -403,7 +413,7 @@ main {
   padding: 96px 0;
 }
 .section--tint {
-  background: var(--tint);
+  background: #eeeeee;
 }
 .section__head {
   max-width: 620px;
@@ -464,7 +474,7 @@ main {
   border-radius: var(--radius-sm);
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  background: var(--tint);
+  background: #eeeeee;
 }
 .product--featured .product__media {
   aspect-ratio: auto;
@@ -654,7 +664,7 @@ main {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background: linear-gradient(to top, rgb(20 18 16 / 0.82), transparent);
+  background: linear-gradient(to top, rgb(30 12 8 / 0.82), transparent);
 }
 .bento__accent {
   background: var(--accent);

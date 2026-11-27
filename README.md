@@ -11,7 +11,7 @@ Stack: React 19, Vite, Motion e CSS puro.
 2. Edite **`src/data/site.js`**. É o único arquivo que precisa mudar:
    - `site`: nome, slogan, logo, cidade, Instagram, WhatsApp, prazo, entrega, pagamento, validade
    - `site.seo`: título, descrição e imagem de compartilhamento (vão para o `index.html`)
-   - `site.theme`: cores. Vem vazio (usa o padrão neutro do CSS); trocar só o `accent` já muda a cara da loja; qualquer token de `src/index.css` pode ser sobrescrito
+   - `site.theme`: cores. Trocar só o `accent` já muda a cara da loja; qualquer token de `src/index.css` pode ser sobrescrito
    - `site.fonts`: fontes do Google Fonts
    - `hero`, `products`, `highlights`, `steps`, `seasonal`, `faq`: textos e fotos de cada seção
 3. Troque as imagens em `public/` (logo e fotos dos produtos, quadradas, 800px ou mais).
