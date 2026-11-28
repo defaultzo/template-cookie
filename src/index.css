@@ -23,6 +23,7 @@
   --radius: 24px;
   --radius-sm: 16px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --header-h: 84px; /* top do header fixo + altura da pílula */
 
   color-scheme: light;
@@ -309,9 +310,8 @@ main {
   color: var(--ph-text-dim);
 }
 
-/* Itens que colapsam no estado rolado */
-.ph__text,
-.ph__num {
+/* Nome e cidade colapsam no estado rolado */
+.ph__text {
   overflow: hidden;
   white-space: nowrap;
   transition:
@@ -322,20 +322,6 @@ main {
 
 .ph__text {
   max-width: 240px;
-}
-
-.ph__num {
-  display: inline-block;
-  max-width: 3ch;
-  font-size: 0.6875rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--ph-text-dim);
-}
-
-.ph[data-scrolled='true'] .ph__num {
-  max-width: 0;
-  opacity: 0;
-  margin-right: -6px;
 }
 
 .ph__nav {
@@ -362,10 +348,6 @@ main {
 .ph__link:hover,
 .ph__link[aria-current='true'] {
   color: var(--ph-text);
-}
-
-.ph__link[aria-current='true'] .ph__num {
-  color: var(--ph-accent);
 }
 
 .ph__active {
@@ -516,8 +498,7 @@ html.ph-locked {
 
 @media (prefers-reduced-motion: reduce) {
   .ph,
-  .ph__text,
-  .ph__num {
+  .ph__text {
     transition-duration: 0.01s;
   }
 }
@@ -673,7 +654,7 @@ html.ph-locked {
   padding: 96px 0;
 }
 .section--tint {
-  background: #eeeeee;
+  background: var(--tint);
 }
 .section__head {
   max-width: 620px;
@@ -734,7 +715,7 @@ html.ph-locked {
   border-radius: var(--radius-sm);
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  background: #eeeeee;
+  background: var(--tint);
 }
 .product--featured .product__media {
   aspect-ratio: auto;
@@ -1078,6 +1059,49 @@ html.ph-locked {
   }
 }
 
+/* Entrada da seção: a linha se desenha e cada etapa aparece quando a linha chega nela.
+   A lista (.steps) só dispara o desenho; ela mesma não se move. */
+.js .steps[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+.js .steps::before {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.9s var(--ease-in-out) 0.15s;
+}
+.js .steps[data-shown]::before {
+  clip-path: inset(0 0 0 0);
+}
+.js .step[data-reveal] {
+  transform: translateY(16px);
+  transition-duration: 0.6s;
+  transition-delay: calc(var(--i, 0) * 300ms + 100ms);
+}
+.js .step[data-reveal] .step__icon {
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 0.45s var(--ease-out),
+    transform 0.6s var(--ease-out);
+  transition-delay: inherit;
+}
+.js .step[data-reveal][data-shown] .step__icon {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 760px) {
+  .js .steps::before {
+    clip-path: inset(0 0 100% 0);
+  }
+  .js .steps[data-shown]::before {
+    clip-path: inset(0 0 0 0);
+  }
+  /* No celular cada etapa entra quando rola até ela; atraso curto para não parecer travado */
+  .js .step[data-reveal] {
+    transition-delay: 80ms;
+  }
+}
+
 /* =========================================================
    Campanha sazonal (Natal, Páscoa...)
    ========================================================= */
@@ -1392,6 +1416,18 @@ html.ph-locked {
   .js [data-reveal] {
     transform: none;
     transition: opacity 0.3s linear;
+  }
+  .js .steps::before,
+  .js .steps[data-shown]::before {
+    clip-path: none;
+    transition: none;
+  }
+  .js .step[data-reveal] {
+    transform: none;
+    transition-delay: 0s;
+  }
+  .js .step[data-reveal] .step__icon {
+    transform: none;
   }
   .product__media img,
   .bento__insta {

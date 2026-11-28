@@ -93,9 +93,8 @@ export default function Header() {
           </a>
 
           <nav className="ph__nav" aria-label="Principal">
-            {nav.map((n, i) => (
+            {nav.map((n) => (
               <a key={n.href} href={n.href} className="ph__link" aria-current={active === n.href ? 'true' : undefined}>
-                <span className="ph__num">{num(i)}</span>
                 {n.label}
                 {active === n.href && (
                   <motion.span

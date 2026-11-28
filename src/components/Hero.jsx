@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { motion } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
 import { ArrowRight, WhatsappLogo } from '@phosphor-icons/react';
 import { hero } from '../data/site.js';
 import { splitEmphasis, whatsappLink } from '../lib/store.js';
@@ -17,8 +17,37 @@ const rise = (delay) => ({
   animate: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE_OUT, delay } },
 });
 
+// Com mais fotos que posições, o palco vai trocando: a cada intervalo cada
+// posição mostra a próxima foto da lista. Pausa fora da tela, com a aba
+// escondida e enquanto a pessoa mexe nos cookies.
+function useRotation(count, paused) {
+  const [offset, setOffset] = useState(0);
+  useEffect(() => {
+    if (count <= slots.length || paused) return;
+    const id = setInterval(() => {
+      if (!document.hidden) setOffset((o) => (o + 1) % count);
+    }, hero.interval ?? 3500);
+    return () => clearInterval(id);
+  }, [count, paused]);
+  return offset;
+}
+
 export default function Hero() {
   const stageRef = useRef(null);
+  const [holding, setHolding] = useState(false); // mouse em cima ou arrastando
+  const inView = useInView(stageRef, { amount: 0.3 });
+  const reduce = useReducedMotion();
+  const offset = useRotation(hero.stage.length, holding || !inView);
+  const rotated = useRef(false);
+  if (offset !== 0) rotated.current = true;
+
+  // Pré-carrega as fotos da rotação para a troca não piscar
+  useEffect(() => {
+    hero.stage.forEach(({ src }) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }, []);
 
   return (
     <section className="hero" id="topo">
@@ -42,32 +71,53 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Fotos do palco: dá pra arrastar e eles voltam ao lugar. */}
-        <div className="hero__stage" ref={stageRef}>
+        {/* Fotos do palco: vão trocando sozinhas, dá pra arrastar e elas voltam ao lugar. */}
+        <div
+          className="hero__stage"
+          ref={stageRef}
+          onPointerEnter={(e) => e.pointerType === 'mouse' && setHolding(true)}
+          onPointerLeave={(e) => e.pointerType === 'mouse' && setHolding(false)}
+        >
           <div className="hero__plate" aria-hidden="true" />
-          {hero.stage.slice(0, slots.length).map((c, i) => (
-            <motion.img
-              key={c.src}
-              src={c.src}
-              alt={c.alt}
-              className={`hero__item ${slots[i].className}`}
-              draggable={false}
-              drag
-              dragConstraints={stageRef}
-              dragElastic={0.2}
-              dragSnapToOrigin
-              dragTransition={{ bounceStiffness: 260, bounceDamping: 18 }}
-              whileDrag={{ scale: 1.08, rotate: 0, zIndex: 5 }}
-              whileHover={{ scale: 1.03 }}
-              initial={{ opacity: 0, scale: 0.8, rotate: slots[i].rotate - 20 }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-                rotate: slots[i].rotate,
-                transition: { ...SPRING_DRAG, delay: 0.25 + i * 0.12 },
-              }}
-            />
-          ))}
+          {slots.slice(0, hero.stage.length).map((slot, i) => {
+            const c = hero.stage[(offset + i) % hero.stage.length];
+            // Primeira entrada: escalonada e mais longa. Trocas: cada prato 120ms depois do anterior.
+            const delay = rotated.current ? i * 0.12 : 0.25 + i * 0.12;
+            const spin = reduce ? 0 : 40;
+            return (
+              <AnimatePresence key={slot.className} initial={true}>
+                <motion.img
+                  key={c.src}
+                  src={c.src}
+                  alt={c.alt}
+                  className={`hero__item ${slot.className}`}
+                  draggable={false}
+                  drag
+                  dragConstraints={stageRef}
+                  dragElastic={0.2}
+                  dragSnapToOrigin
+                  dragTransition={{ bounceStiffness: 260, bounceDamping: 18 }}
+                  onDragStart={() => setHolding(true)}
+                  onDragEnd={() => setHolding(false)}
+                  whileDrag={{ scale: 1.08, rotate: 0, zIndex: 5 }}
+                  whileHover={{ scale: 1.03 }}
+                  initial={{ opacity: 0, scale: reduce ? 1 : 0.85, rotate: slot.rotate - spin }}
+                  animate={{
+                    opacity: 1,
+                    scale: 1,
+                    rotate: slot.rotate,
+                    transition: { ...SPRING_DRAG, delay },
+                  }}
+                  exit={{
+                    opacity: 0,
+                    scale: reduce ? 1 : 0.85,
+                    rotate: slot.rotate + spin,
+                    transition: { duration: 0.3, ease: EASE_OUT, delay },
+                  }}
+                />
+              </AnimatePresence>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -3,37 +3,39 @@
 // Este é o único arquivo que você precisa editar para criar uma nova loja.
 // Textos, produtos, cores, fotos, SEO e seções ligam/desligam por aqui.
 // As fotos ficam em /public (ex.: /public/produtos/foto.jpg -> '/produtos/foto.jpg').
-// Os dados abaixo são de demonstração. Troque pelos do cliente.
+// Os dados abaixo são de uma loja fictícia (Fornada, cookies artesanais) para
+// demonstração. As imagens em /public/produtos são ilustrações: troque pelas
+// fotos reais do cliente.
 // Este arquivo também é lido pelo vite.config.js (SEO e cores no index.html),
 // então mantenha aqui só dados: nada de import, window ou document.
 // =====================================================================
 
 export const site = {
   // --- Identidade -----------------------------------------------------
-  name: 'Sua Marca',
-  tagline: 'Uma frase curta que resume o seu negócio.',
+  name: 'Fornada',
+  tagline: 'Cookies grandes, recheados e assados no dia.',
   logo: '/logo.svg', // quadrado, aparece redondo no header e no rodapé
-  city: 'Sua cidade-UF',
-  instagram: 'suamarca', // sem @; deixe '' para esconder
+  city: 'Vila Aurora-SP',
+  instagram: 'fornada.cookies', // sem @; deixe '' para esconder
   whatsapp: '5511900000000', // DDI + DDD + número, só dígitos
 
   // --- Como a loja funciona (usado no "Como pedir" e nas dúvidas) ------
   leadTime: '24 horas',
-  delivery: 'Entrega na sua região ou retirada combinada',
-  payment: 'Pix, dinheiro ou cartão',
+  delivery: 'Entrega em Vila Aurora e região, ou retirada combinada',
+  payment: 'Pix, dinheiro ou cartão na entrega',
   shelfLife: 'até 5 dias',
 
-  // Nome do produto no resumo do pedido ("3 itens")
-  unit: { singular: 'item', plural: 'itens' },
+  // Nome do produto no resumo do pedido ("3 cookies")
+  unit: { singular: 'cookie', plural: 'cookies' },
   maxPerItem: 99,
 
   // --- SEO / compartilhamento (vai para o index.html) ------------------
   seo: {
-    title: 'Sua Marca | Produtos sob encomenda',
+    title: 'Fornada | Cookies artesanais sob encomenda em Vila Aurora',
     description:
-      'Sua Marca: produtos feitos sob encomenda. Escolha os itens, monte seu pedido e envie pelo WhatsApp.',
-    shareDescription: 'Monte seu pedido e envie pelo WhatsApp.',
-    image: '/produtos/produto-1.svg',
+      'Fornada: cookies grandes e recheados, assados no dia da entrega em Vila Aurora-SP. Escolha os sabores, monte sua caixa e peça pelo WhatsApp.',
+    shareDescription: 'Cookies recheados assados no dia. Monte sua caixa e peça pelo WhatsApp.',
+    image: '/produtos/classico.svg',
   },
 
   // --- Cores ------------------------------------------------------------
@@ -67,108 +69,116 @@ export const site = {
 
 // --- Mensagens de WhatsApp --------------------------------------------
 export const messages = {
-  default: `Oi, ${site.name}! Quero fazer um pedido.`,
+  default: `Oi, ${site.name}! Quero encomendar cookies.`,
   orderIntro: `Oi, ${site.name}! Quero encomendar:`,
-  orderOutro: 'Pode me passar o valor e as datas disponíveis?',
+  orderOutro: 'Pode me passar o valor final e as datas disponíveis?',
 };
 
 export const nav = [
-  { href: '#produtos', label: 'Produtos' },
+  { href: '#produtos', label: 'Sabores' },
   { href: '#como-pedir', label: 'Como pedir' },
   { href: '#duvidas', label: 'Dúvidas' },
 ];
 
 // --- Hero -------------------------------------------------------------
 // No título, o trecho entre *asteriscos* ganha a cor de destaque.
-// stage: até 3 fotos de produto (quadradas, fundo recortado fica melhor).
+// stage: fotos de produto (quadradas). Aparecem 3 por vez; com mais de 3,
+// elas vão trocando sozinhas a cada `interval` milissegundos.
 export const hero = {
-  title: 'O título principal da sua loja, *em destaque*.',
-  lead: 'Um parágrafo curto explicando o que você vende, para quem e por que vale a pena pedir.',
-  primaryCta: 'Montar meu pedido',
+  interval: 3500,
+  title: 'Cookie grande, recheado e *assado no dia*.',
+  lead: 'Massa crocante por fora, macia por dentro e recheio que escorre. Escolha os sabores, monte sua caixa e a gente assa pra você.',
+  primaryCta: 'Montar minha caixa',
   secondaryCta: 'Pedir no WhatsApp',
   stage: [
-    { src: '/produtos/produto-2.svg', alt: 'Foto do produto 2' },
-    { src: '/produtos/produto-3.svg', alt: 'Foto do produto 3' },
-    { src: '/produtos/produto-1.svg', alt: 'Foto do produto 1' },
+    { src: '/produtos/double-chocolate.svg', alt: 'Cookie double chocolate' },
+    { src: '/produtos/red-velvet.svg', alt: 'Cookie red velvet com chocolate branco' },
+    { src: '/produtos/classico.svg', alt: 'Cookie clássico com gotas de chocolate' },
+    { src: '/produtos/doce-de-leite.svg', alt: 'Cookie recheado de doce de leite' },
+    { src: '/produtos/pistache.svg', alt: 'Cookie de pistache com chocolate branco' },
   ],
 };
 
 // Faixa que corre abaixo do hero: nomes dos produtos + estes extras.
-export const marqueeExtras = ['Feito à mão', 'Sob encomenda'];
+// icon: um nome de ícone de src/lib/icons.js
+export const marquee = {
+  icon: 'cookie',
+  extras: ['Assado no dia', 'Feito à mão'],
+};
 
 // --- Produtos ---------------------------------------------------------
 // id: único, sem espaço. price: número em reais, ou null para "Sob consulta".
 // O primeiro produto aparece em destaque (card maior).
 // Fotos: quadradas, 800px ou mais.
 export const productsSection = {
-  title: 'Escolha seus produtos',
-  text: 'Adicione quantos quiser de cada um. Quando terminar, é só enviar o pedido pelo WhatsApp.',
+  title: 'Escolha seus sabores',
+  text: 'Cada cookie tem cerca de 120 g. Adicione quantos quiser de cada sabor e envie o pedido pelo WhatsApp.',
 };
 
 export const products = [
   {
-    id: 'produto-1',
-    name: 'Produto em destaque',
-    description: 'Descrição curta do produto: o que é, ingredientes ou material, tamanho.',
-    image: '/produtos/produto-1.svg',
-    price: 29.9,
+    id: 'classico',
+    name: 'Clássico',
+    description: 'O que começou tudo: massa amanteigada, bordas douradas e muito pedaço de chocolate ao leite.',
+    image: '/produtos/classico.svg',
+    price: 12,
   },
   {
-    id: 'produto-2',
-    name: 'Produto 2',
-    description: 'Descrição curta do produto em uma ou duas linhas.',
-    image: '/produtos/produto-2.svg',
-    price: 19.9,
+    id: 'double-chocolate',
+    name: 'Double chocolate',
+    description: 'Massa de cacau com pedaços de chocolate meio amargo e chocolate branco.',
+    image: '/produtos/double-chocolate.svg',
+    price: 13,
   },
   {
-    id: 'produto-3',
-    name: 'Produto 3',
-    description: 'Descrição curta do produto em uma ou duas linhas.',
-    image: '/produtos/produto-3.svg',
-    price: 19.9,
+    id: 'red-velvet',
+    name: 'Red velvet',
+    description: 'Massa vermelha aveludada com gotas generosas de chocolate branco.',
+    image: '/produtos/red-velvet.svg',
+    price: 14,
   },
   {
-    id: 'produto-4',
-    name: 'Produto 4',
-    description: 'Descrição curta do produto em uma ou duas linhas.',
-    image: '/produtos/produto-4.svg',
-    price: null,
+    id: 'doce-de-leite',
+    name: 'Doce de leite',
+    description: 'Recheado com doce de leite de panela e finalizado com fio de caramelo.',
+    image: '/produtos/doce-de-leite.svg',
+    price: 14,
   },
   {
-    id: 'produto-5',
-    name: 'Produto 5',
-    description: 'Descrição curta do produto em uma ou duas linhas.',
-    image: '/produtos/produto-5.svg',
-    price: null,
+    id: 'pistache',
+    name: 'Pistache',
+    description: 'Massa com pasta de pistache, pistache picado e chocolate branco.',
+    image: '/produtos/pistache.svg',
+    price: 16,
   },
 ];
 
 // --- Destaques (bento) ------------------------------------------------
 // icon: um nome de ícone de src/lib/icons.js
 export const highlights = {
-  title: 'Por que escolher a gente',
+  title: 'Do forno direto pra sua caixa',
   photo: {
     src: '/produtos/destaque.svg',
-    alt: 'Foto de destaque',
-    title: 'Seu principal diferencial',
-    text: 'Uma frase que mostra o que torna o seu produto especial.',
+    alt: 'Cookie partido ao meio com recheio de doce de leite escorrendo',
+    title: 'Recheio de verdade',
+    text: 'Partiu ao meio, o recheio escorre. É assim em todo sabor recheado.',
   },
   cards: [
     {
       icon: 'handHeart',
-      title: 'Segundo diferencial',
-      text: 'Explique em uma ou duas frases um motivo para o cliente confiar em você.',
+      title: 'Feito à mão, em pequenas fornadas',
+      text: 'Cada encomenda é assada no dia da entrega. Nada de cookie parado em vitrine.',
     },
     {
       icon: 'gift',
-      title: 'Terceiro diferencial',
-      text: 'Presentes, eventos, encomendas especiais ou o que fizer sentido para o negócio.',
+      title: 'Pronto pra presentear',
+      text: 'Caixas de 4, 6 ou 12 cookies para aniversário, lembrancinha ou aquele mimo sem motivo.',
     },
   ],
   // Card do Instagram (some sozinho se site.instagram estiver vazio)
   instagram: {
-    text: 'Novidades, lançamentos e bastidores.',
-    images: ['/produtos/produto-4.svg', '/produtos/produto-5.svg', '/produtos/produto-1.svg'],
+    text: 'Sabor do mês, novidades e bastidores da cozinha.',
+    images: ['/produtos/pistache.svg', '/produtos/doce-de-leite.svg', '/produtos/red-velvet.svg'],
   },
 };
 
@@ -177,9 +187,9 @@ export const stepsSection = { title: 'Pedir é fácil' };
 
 export const steps = [
   {
-    icon: 'bag',
-    title: 'Escolha os produtos',
-    text: 'Monte seu pedido aqui na página, com a quantidade que quiser de cada item.',
+    icon: 'cookie',
+    title: 'Escolha os sabores',
+    text: 'Monte sua caixa aqui na página, com quantos cookies quiser de cada sabor.',
   },
   {
     icon: 'chat',
@@ -188,8 +198,8 @@ export const steps = [
   },
   {
     icon: 'truck',
-    title: 'Receba em casa',
-    text: `${site.delivery}.`,
+    title: 'Receba quentinho',
+    text: `${site.delivery}. Os cookies saem do forno no dia da entrega.`,
   },
 ];
 
@@ -198,11 +208,11 @@ export const steps = [
 export const seasonal = {
   enabled: true,
   icon: 'gift',
-  title: 'Título da campanha da época',
-  text: 'Use este espaço para datas especiais: Natal, Páscoa, Dia das Mães, Black Friday... Encomende cedo para garantir a sua data.',
-  cta: 'Quero aproveitar',
-  message: `Oi, ${site.name}! Quero saber mais sobre a campanha. Pode me passar as opções e os valores?`,
-  images: ['/produtos/produto-2.svg', '/produtos/produto-1.svg', '/produtos/produto-3.svg'],
+  title: 'Natal com cookie é outro Natal',
+  text: 'Caixas de presente para família, amigos, professores e empresas. As datas de dezembro acabam rápido, garanta a sua.',
+  cta: 'Quero a caixa de Natal',
+  message: `Oi, ${site.name}! Quero encomendar caixas de cookies de Natal. Pode me passar as opções e os valores?`,
+  images: ['/produtos/double-chocolate.svg', '/produtos/classico.svg', '/produtos/red-velvet.svg'],
 };
 
 // --- Dúvidas ----------------------------------------------------------
@@ -211,7 +221,7 @@ export const faqSection = { title: 'Dúvidas frequentes' };
 export const faq = [
   {
     q: 'Com quanto tempo de antecedência preciso encomendar?',
-    a: `Pedimos pelo menos ${site.leadTime}. Para eventos e pedidos em quantidade, avise com alguns dias para garantir a data.`,
+    a: `Pedimos pelo menos ${site.leadTime}. Para festas, eventos e presentes em quantidade, avise com alguns dias para garantir a data.`,
   },
   {
     q: 'Vocês entregam?',
@@ -222,11 +232,11 @@ export const faq = [
     a: `${site.payment}.`,
   },
   {
-    q: 'Qual a validade dos produtos?',
-    a: `Os produtos duram ${site.shelfLife}. Na entrega a gente explica a melhor forma de conservar.`,
+    q: 'Como conservar os cookies?',
+    a: `Guarde em pote bem fechado, em temperatura ambiente, e consuma em ${site.shelfLife}. Para o recheio voltar a ficar cremoso, aqueça de 10 a 15 segundos no micro-ondas.`,
   },
   {
     q: 'Dá pra encomendar para presente ou evento?',
-    a: 'Dá sim. Fazemos pedidos para presente, lembrancinhas e encomendas corporativas. Conta pra gente a ocasião e a quantidade pelo WhatsApp.',
+    a: 'Dá sim. Montamos caixas para presente, lembrancinhas e encomendas corporativas. Conta pra gente a ocasião e a quantidade pelo WhatsApp.',
   },
 ];

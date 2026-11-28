@@ -9,7 +9,7 @@ export default function HowToOrder() {
           {stepsSection.title}
         </h2>
 
-        <ol className="steps">
+        <ol className="steps" data-reveal>
           {steps.map((s, i) => {
             const Icon = getIcon(s.icon);
             return (
