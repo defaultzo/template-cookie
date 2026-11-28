@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__inner">
         <div className="footer__brand">
-          <img src={site.logo} alt="" width="56" height="56" className="brand__logo" />
+          <img src={site.logo} alt="" width="56" height="56" className="footer__logo" />
           <div>
             <strong>{site.name}</strong>
             <span>{site.tagline}</span>
