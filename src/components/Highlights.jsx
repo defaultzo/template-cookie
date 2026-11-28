@@ -1,7 +1,7 @@
 import { InstagramLogo } from '@phosphor-icons/react';
 import { highlights, site } from '../data/site.js';
 import { getIcon } from '../lib/icons.js';
-import { instagramUrl } from '../lib/store.js';
+import { asset, instagramUrl } from '../lib/store.js';
 
 // O primeiro card usa a cor de destaque; o segundo, o fundo neutro.
 export default function Highlights() {
@@ -16,7 +16,7 @@ export default function Highlights() {
 
         <div className="bento">
           <figure className="bento__cell bento__photo" data-reveal>
-            <img src={photo.src} alt={photo.alt} loading="lazy" />
+            <img src={asset(photo.src)} alt={photo.alt} loading="lazy" />
             <figcaption>
               <strong>{photo.title}</strong>
               <span>{photo.text}</span>
@@ -38,7 +38,7 @@ export default function Highlights() {
             <a className="bento__cell bento__insta" href={instagramUrl} target="_blank" rel="noopener noreferrer" data-reveal>
               <div className="bento__insta-pics" aria-hidden="true">
                 {instagram.images.slice(0, 3).map((src) => (
-                  <img key={src} src={src} alt="" loading="lazy" />
+                  <img key={src} src={asset(src)} alt="" loading="lazy" />
                 ))}
               </div>
               <span className="bento__insta-label">

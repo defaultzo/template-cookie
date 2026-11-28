@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { Minus, Plus } from '@phosphor-icons/react';
 import { products, productsSection, site } from '../data/site.js';
-import { formatPrice } from '../lib/store.js';
+import { asset, formatPrice } from '../lib/store.js';
 import { SPRING_UI } from '../motion.js';
 
 function Stepper({ product, qty, onChange }) {
@@ -62,7 +62,7 @@ export default function Products({ box, onChange }) {
                 style={{ '--i': i }}
               >
                 <div className="product__media">
-                  <img src={f.image} alt={f.name} loading="lazy" width="300" height="300" />
+                  <img src={asset(f.image)} alt={f.name} loading="lazy" width="300" height="300" />
                 </div>
                 <div className="product__body">
                   <h3>{f.name}</h3>

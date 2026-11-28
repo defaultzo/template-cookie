@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { WhatsappLogo } from '@phosphor-icons/react';
 import { nav, site } from '../data/site.js';
-import { whatsappLink } from '../lib/store.js';
+import { asset, whatsappLink } from '../lib/store.js';
 import { EASE_OUT } from '../motion.js';
 
 // Header pílula: transparente no topo; ao rolar, encolhe e vira uma pílula de vidro.
@@ -85,7 +85,7 @@ export default function Header() {
       <header className="ph" data-scrolled={scrolled} data-open={open}>
         <div className="ph__inner">
           <a href="#topo" className="ph__logo" aria-label={`${site.name}, voltar ao início`} onClick={close}>
-            <img src={site.logo} alt="" width="40" height="40" className="ph__mark" />
+            <img src={asset(site.logo)} alt="" width="40" height="40" className="ph__mark" />
             <span className="ph__text">
               <span className="ph__name">{site.name}</span>
               {site.city && <span className="ph__sub">{site.city}</span>}

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
 import { ArrowRight, WhatsappLogo } from '@phosphor-icons/react';
 import { hero } from '../data/site.js';
-import { splitEmphasis, whatsappLink } from '../lib/store.js';
+import { asset, splitEmphasis, whatsappLink } from '../lib/store.js';
 import { EASE_OUT, SPRING_DRAG } from '../motion.js';
 
 // Posições do palco (CSS .hero__item--a/b/c). As fotos vêm de hero.stage.
@@ -45,7 +45,7 @@ export default function Hero() {
   useEffect(() => {
     hero.stage.forEach(({ src }) => {
       const img = new Image();
-      img.src = src;
+      img.src = asset(src);
     });
   }, []);
 
@@ -88,7 +88,7 @@ export default function Hero() {
               <AnimatePresence key={slot.className} initial={true}>
                 <motion.img
                   key={c.src}
-                  src={c.src}
+                  src={asset(c.src)}
                   alt={c.alt}
                   className={`hero__item ${slot.className}`}
                   draggable={false}

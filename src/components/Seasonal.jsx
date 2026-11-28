@@ -1,6 +1,6 @@
 import { seasonal } from '../data/site.js';
 import { getIcon } from '../lib/icons.js';
-import { whatsappLink } from '../lib/store.js';
+import { asset, whatsappLink } from '../lib/store.js';
 
 export default function Seasonal() {
   const Icon = getIcon(seasonal.icon);
@@ -18,7 +18,7 @@ export default function Seasonal() {
           </div>
           <div className="seasonal__pics" aria-hidden="true">
             {seasonal.images.slice(0, 3).map((src) => (
-              <img key={src} src={src} alt="" loading="lazy" />
+              <img key={src} src={asset(src)} alt="" loading="lazy" />
             ))}
           </div>
         </div>

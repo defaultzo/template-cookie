@@ -1,6 +1,11 @@
 // Funções derivadas da configuração. Não precisa editar para criar uma loja nova.
 import { products, messages, site } from '../data/site.js';
 
+// Caminho de arquivo em /public (ex.: '/logo.svg') com o prefixo do deploy.
+// No GitHub Pages o site fica em /nome-do-repo/, então '/logo.svg' sozinho quebraria.
+export const asset = (path) =>
+  /^(https?:)?\/\//.test(path) ? path : import.meta.env.BASE_URL + path.replace(/^\//, '');
+
 export const instagramUrl = site.instagram ? `https://www.instagram.com/${site.instagram}/` : null;
 
 export const whatsappLink = (text = messages.default) =>

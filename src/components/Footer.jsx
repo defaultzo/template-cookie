@@ -1,13 +1,13 @@
 import { InstagramLogo, MapPin, WhatsappLogo } from '@phosphor-icons/react';
 import { site } from '../data/site.js';
-import { instagramUrl, whatsappLink } from '../lib/store.js';
+import { asset, instagramUrl, whatsappLink } from '../lib/store.js';
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__inner">
         <div className="footer__brand">
-          <img src={site.logo} alt="" width="56" height="56" className="footer__logo" />
+          <img src={asset(site.logo)} alt="" width="56" height="56" className="footer__logo" />
           <div>
             <strong>{site.name}</strong>
             <span>{site.tagline}</span>
