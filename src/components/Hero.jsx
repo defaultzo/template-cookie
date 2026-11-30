@@ -34,10 +34,13 @@ function useRotation(count, paused) {
 
 export default function Hero() {
   const stageRef = useRef(null);
-  const [holding, setHolding] = useState(false); // mouse em cima ou arrastando
+  // Mouse em cima e arrasto são separados: soltar um cookie com o mouse ainda
+  // no palco não pode retomar a troca (o cookie ainda está voltando ao lugar).
+  const [hovering, setHovering] = useState(false);
+  const [dragging, setDragging] = useState(null); // índice do slot arrastado
   const inView = useInView(stageRef, { amount: 0.3 });
   const reduce = useReducedMotion();
-  const offset = useRotation(hero.stage.length, holding || !inView);
+  const offset = useRotation(hero.stage.length, hovering || dragging !== null || !inView);
   const rotated = useRef(false);
   if (offset !== 0) rotated.current = true;
 
@@ -75,8 +78,8 @@ export default function Hero() {
         <div
           className="hero__stage"
           ref={stageRef}
-          onPointerEnter={(e) => e.pointerType === 'mouse' && setHolding(true)}
-          onPointerLeave={(e) => e.pointerType === 'mouse' && setHolding(false)}
+          onPointerEnter={(e) => e.pointerType === 'mouse' && setHovering(true)}
+          onPointerLeave={(e) => e.pointerType === 'mouse' && setHovering(false)}
         >
           <div className="hero__plate" aria-hidden="true" />
           {slots.slice(0, hero.stage.length).map((slot, i) => {
@@ -84,23 +87,15 @@ export default function Hero() {
             // Primeira entrada: escalonada e mais longa. Trocas: cada prato 120ms depois do anterior.
             const delay = rotated.current ? i * 0.12 : 0.25 + i * 0.12;
             const spin = reduce ? 0 : 40;
+            // Duas camadas: o wrapper cuida de entrar/sair/girar (com delay) e a
+            // imagem cuida de arrastar/hover (sem delay). Assim, ao soltar ou tirar
+            // o mouse, o cookie volta na hora, e não depois do delay da entrada.
             return (
               <AnimatePresence key={slot.className} initial={true}>
-                <motion.img
+                <motion.div
                   key={c.src}
-                  src={asset(c.src)}
-                  alt={c.alt}
-                  className={`hero__item ${slot.className}`}
-                  draggable={false}
-                  drag
-                  dragConstraints={stageRef}
-                  dragElastic={0.2}
-                  dragSnapToOrigin
-                  dragTransition={{ bounceStiffness: 260, bounceDamping: 18 }}
-                  onDragStart={() => setHolding(true)}
-                  onDragEnd={() => setHolding(false)}
-                  whileDrag={{ scale: 1.08, rotate: 0, zIndex: 5 }}
-                  whileHover={{ scale: 1.03 }}
+                  className={`hero__slot ${slot.className}`}
+                  style={dragging === i ? { zIndex: 5 } : undefined}
                   initial={{ opacity: 0, scale: reduce ? 1 : 0.85, rotate: slot.rotate - spin }}
                   animate={{
                     opacity: 1,
@@ -112,9 +107,27 @@ export default function Hero() {
                     opacity: 0,
                     scale: reduce ? 1 : 0.85,
                     rotate: slot.rotate + spin,
+                    pointerEvents: 'none',
                     transition: { duration: 0.3, ease: EASE_OUT, delay },
                   }}
-                />
+                >
+                  <motion.img
+                    src={asset(c.src)}
+                    alt={c.alt}
+                    className="hero__item"
+                    draggable={false}
+                    drag
+                    dragConstraints={stageRef}
+                    dragElastic={0.2}
+                    dragSnapToOrigin
+                    dragTransition={{ bounceStiffness: 260, bounceDamping: 18 }}
+                    onDragStart={() => setDragging(i)}
+                    onDragEnd={() => setDragging(null)}
+                    whileDrag={{ scale: 1.08, rotate: -slot.rotate }}
+                    whileHover={{ scale: 1.03 }}
+                    transition={SPRING_DRAG}
+                  />
+                </motion.div>
               </AnimatePresence>
             );
           })}

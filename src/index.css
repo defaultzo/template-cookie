@@ -553,8 +553,13 @@ html.ph-locked {
     radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--surface) 70%, transparent), transparent 55%),
     var(--accent-soft);
 }
-.hero__item {
+.hero__slot {
   position: absolute;
+}
+.hero__item {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
   border: 6px solid var(--surface);
